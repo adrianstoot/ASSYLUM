@@ -8,8 +8,9 @@
   <link rel="icon" href="data:,">
   <style>
     *{box-sizing:border-box}
-    body{margin:0;overflow:hidden;background:#070605;color:#c5b5a2;font:13px system-ui}
-    canvas{display:block;width:100vw;height:100dvh;touch-action:none;outline:0;cursor:grab}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070605;color:#c5b5a2;font:13px system-ui}
+    html:fullscreen,html:-webkit-full-screen,html:-moz-full-screen,::backdrop{width:100%;height:100%;background:#000}
+    canvas{display:block;width:100%;height:100%;width:100vw;height:100vh;height:100dvh;touch-action:none;outline:0;cursor:grab}
     main{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,#170e0a 0%,#080605 42%,#030302 90%);text-align:center}
     main svg{width:128px;height:40px;color:#ce694e;filter:drop-shadow(0 0 6px #cc3a1c88)}
     main .pulse{stroke-dasharray:53 265;animation:pulse 2.4s linear infinite}
@@ -21,7 +22,7 @@
     #prologo{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-items:center}
     #prologo[hidden],#prologo [hidden]{display:none}
     #pelicula{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;pointer-events:none}
-    #iniciar{position:relative;appearance:none;border:0;background:none;color:#dfd7c9;font:normal clamp(18px,2.4vmin,30px)/1.4 "Times New Roman",serif;letter-spacing:.52em;padding:1.55em 1.26em 1.55em 1.78em;cursor:pointer;text-shadow:0 0 16px #a9877345;transition:color .45s,letter-spacing .55s,text-shadow .55s}
+    #iniciar{position:relative;appearance:none;border:0;background:none;color:#dfd7c9;font:normal clamp(18px,2.4vmin,56px)/1.4 "Times New Roman",serif;letter-spacing:.52em;padding:1.55em 1.26em 1.55em 1.78em;cursor:pointer;text-shadow:0 0 16px #a9877345;transition:color .45s,letter-spacing .55s,text-shadow .55s}
     #iniciar:hover,#iniciar:focus-visible{outline:0;letter-spacing:.6em;color:#fff4eb;text-shadow:0 0 9px #891812,0 0 27px #a5140ccb}
     #prologo.en-curso{cursor:none}
     #iniciar:disabled{color:#7b726a;letter-spacing:.52em;cursor:progress;text-shadow:none}
@@ -34,11 +35,11 @@
     #portada-fondo,#portada-titulo{position:absolute;left:50%;top:50%;display:block;width:100%;height:100%;object-fit:cover;transform:translate(-50%,-50%);pointer-events:none}
     #portada-fondo{filter:brightness(.64) contrast(1.05) saturate(.72);will-change:transform}
     #portada-velo{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(125,12,17,.14) 0%,transparent 28%,rgba(0,0,0,.13) 49%,rgba(0,0,0,.78) 100%),linear-gradient(180deg,rgba(0,0,0,.18),transparent 25%,transparent 64%,rgba(0,0,0,.55))}
-    #portada-titulo{width:min(88vw,1900px);height:auto;aspect-ratio:16/9;object-fit:contain;opacity:1;mix-blend-mode:normal;will-change:opacity}
+    #portada-titulo{width:min(88vw,156.444vh);height:auto;aspect-ratio:16/9;object-fit:contain;opacity:1;mix-blend-mode:normal;will-change:opacity}
     #portada.titulo-final #portada-titulo{opacity:0}
-    #portada-titulo-final{position:absolute;left:50%;top:50%;display:block;width:min(82.79vw,1787.5px);height:auto;aspect-ratio:16/9;object-fit:contain;transform:translate(-50%,-50%) scaleX(1.0322);opacity:0;pointer-events:none}
+    #portada-titulo-final{position:absolute;left:50%;top:50%;display:block;width:min(82.79vw,147.182vh);height:auto;aspect-ratio:16/9;object-fit:contain;transform:translate(-50%,-50%) scaleX(1.0322);opacity:0;pointer-events:none}
     #portada.titulo-final #portada-titulo-final{opacity:1}
-    #portada-entrar{position:absolute;left:50%;bottom:max(7vh,34px);transform:translateX(-50%);padding:10px 18px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#cfc4bf;font-family:"Blade 2","Devil Breeze","K22 Tri-Line Gothic",sans-serif;font-size:clamp(22px,2vw,28px);font-weight:400;line-height:1;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;text-shadow:-1px 0 rgba(132,27,174,.42),1px 0 rgba(20,126,150,.3),0 2px 4px #000,0 0 8px rgba(142,13,22,.5);cursor:pointer;transition:color .22s,text-shadow .22s,transform .22s}
+    #portada-entrar{position:absolute;left:50%;bottom:max(7vh,34px);transform:translateX(-50%);padding:10px 18px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#cfc4bf;font-family:"Blade 2","Devil Breeze","K22 Tri-Line Gothic",sans-serif;font-size:clamp(22px,2.6vh,52px);font-weight:400;line-height:1;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;text-shadow:-1px 0 rgba(132,27,174,.42),1px 0 rgba(20,126,150,.3),0 2px 4px #000,0 0 8px rgba(142,13,22,.5);cursor:pointer;transition:color .22s,text-shadow .22s,transform .22s}
     #portada-entrar:hover{transform:translateX(-50%) translateY(-2px);color:#fff0eb;text-shadow:-1px 0 rgba(172,23,224,.7),1px 0 rgba(20,202,220,.45),0 2px 4px #000,0 0 12px rgba(220,18,30,.85),0 0 24px rgba(150,0,10,.6)}
     #portada.titulo-final #portada-entrar{animation:jugar-portal 1.9s ease-in-out infinite}
     @keyframes jugar-portal{0%,100%{color:#cfc4bf;filter:brightness(.92);text-shadow:-1px 0 rgba(132,27,174,.5),1px 0 rgba(20,126,150,.35),0 2px 4px #000,0 0 8px rgba(190,13,40,.55)}50%{color:#fff3ee;filter:brightness(1.16);text-shadow:-2px 0 rgba(200,20,255,.82),2px 0 rgba(0,218,235,.58),0 2px 4px #000,0 0 10px #ff1d3d,0 0 25px rgba(225,0,128,.86),0 0 38px rgba(125,10,255,.55)}}
@@ -60,7 +61,7 @@
     kbd{display:inline-block;padding:3px 6px;border:1px solid #e2d3bbad;border-radius:3px;background:#0c09069a;margin-right:8px;font:14px system-ui}
     b{color:#fff4db;font-weight:600}
   </style>
-  <script type="module" crossorigin src="./assets/index-BIs5fSTj.js"></script>
+  <script type="module" crossorigin src="./assets/index-Bx9bXHXV.js"></script>
   <link rel="license" href="./CREDITOS.txt">
 </head>
 <body>
@@ -81,6 +82,136 @@
   <script>
     // Keep shader compilation and network reads out of the film's playback window.
     (() => {
+      const fs = (() => {
+        const doc = document
+        const root = doc.documentElement
+        let pending = false
+        let entering = null
+        const active = () =>
+          !!(
+            doc.fullscreenElement ||
+            doc.webkitFullscreenElement ||
+            doc.mozFullScreenElement ||
+            doc.msFullscreenElement
+          )
+        function lockEsc() {
+          try {
+            if (active()) navigator.keyboard?.lock?.(['Escape'])?.catch?.(() => {})
+          } catch {}
+        }
+        function unlockEsc() {
+          try {
+            navigator.keyboard?.unlock?.()
+          } catch {}
+        }
+        function onChange() {
+          if (active()) {
+            pending = false
+            lockEsc()
+          } else {
+            unlockEsc()
+          }
+        }
+        for (const ev of ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange']) {
+          doc.addEventListener(ev, onChange)
+        }
+        function requestNative() {
+          const fn =
+            root.requestFullscreen ||
+            root.webkitRequestFullscreen ||
+            root.webkitRequestFullScreen ||
+            root.mozRequestFullScreen ||
+            root.msRequestFullscreen
+          if (!fn) return Promise.resolve(false)
+          const invoke = (withOpts) => {
+            try {
+              const res = withOpts ? fn.call(root, { navigationUI: 'hide' }) : fn.call(root)
+              return res && typeof res.then === 'function' ? res.then(() => true) : Promise.resolve(active())
+            } catch (err) {
+              return Promise.reject(err)
+            }
+          }
+          return fn === root.requestFullscreen ? invoke(true).catch(() => invoke(false)) : invoke(false)
+        }
+        function enter(allowRetry = true) {
+          if (active()) {
+            pending = false
+            return Promise.resolve(true)
+          }
+          if (entering) return entering
+          entering = requestNative()
+            .then((ok) => {
+              if (ok || active()) {
+                pending = false
+                lockEsc()
+                return true
+              }
+              if (allowRetry) pending = true
+              return false
+            })
+            .catch(() => {
+              if (allowRetry) pending = true
+              return false
+            })
+            .finally(() => {
+              entering = null
+            })
+          return entering
+        }
+        function exit() {
+          pending = false
+          unlockEsc()
+          if (!active()) return Promise.resolve()
+          const fn =
+            doc.exitFullscreen ||
+            doc.webkitExitFullscreen ||
+            doc.webkitCancelFullScreen ||
+            doc.mozCancelFullScreen ||
+            doc.msExitFullscreen
+          if (!fn) return Promise.resolve()
+          try {
+            const res = fn.call(doc)
+            if (res && typeof res.catch === 'function') return res.catch(() => {})
+          } catch {}
+          return Promise.resolve()
+        }
+        function toggle() {
+          return active() ? exit() : enter(false)
+        }
+        window.addEventListener(
+          'click',
+          (e) => {
+            if (pending && e.isTrusted) {
+              pending = false
+              enter(false)
+            }
+          },
+          true,
+        )
+        window.addEventListener(
+          'keydown',
+          (e) => {
+            if (e.altKey && (e.code === 'Enter' || e.code === 'NumpadEnter')) {
+              e.preventDefault()
+              e.stopImmediatePropagation()
+              if (!e.repeat) toggle()
+              return
+            }
+            if (e.code === 'Escape' && !e.repeat && doc.pointerLockElement) {
+              doc.exitPointerLock?.()
+              return
+            }
+            if (pending && e.isTrusted && e.code !== 'Escape') {
+              pending = false
+              enter(false)
+            }
+          },
+          true,
+        )
+        return { active, enter, exit, toggle }
+      })()
+      window.__abismoFullscreen = fs
+
       const query = new URLSearchParams(location.search)
       const preview = query.has('encuadre') || query.get('puerta') === '1' || query.get('susto') === '1'
       if (query.get('vista') || preview || query.get('modo') === 'historia') return
@@ -208,6 +339,7 @@
             music.currentTime = 0
           }
         }).catch(() => {})
+        fs.enter()
       }
       start.onclick = begin
       movie.onended = finish
