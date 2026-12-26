@@ -54,14 +54,36 @@
     #ride button:disabled{color:#ffa957;cursor:default}
     #ride button:disabled kbd{border-color:#ff8b38;background:#a13d153a;text-shadow:0 0 7px #ff5b00}
     #ride button:enabled:hover,#ride button.gp-focus:enabled{background:#ffdfb52b;color:#fff4db;outline:1px solid #d49154aa}
-    #gp-toast{position:fixed;left:50%;top:max(3vh,18px);transform:translateX(-50%);z-index:30;padding:8px 16px;background:rgba(9,8,7,.88);border:1px solid #a8775266;color:#e6d5c1;font:500 11px/1.4 system-ui;letter-spacing:.18em;text-transform:uppercase;pointer-events:none;opacity:0;transition:opacity .35s ease}
+    #gp-toast{position:fixed;left:50%;top:max(3vh,18px);transform:translateX(-50%);z-index:30;padding:8px 16px;background:rgba(9,8,7,.92);border:1px solid #a8775266;color:#e6d5c1;font:500 11px/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase;pointer-events:none;opacity:0;transition:opacity .35s ease;max-width:92vw;text-align:center}
     #gp-toast.show{opacity:1}
+    #prologo-gp,#portada-gp{position:absolute;left:50%;transform:translateX(-50%);padding:6px 14px;background:rgba(12,9,7,.78);border:1px solid #a8775255;color:#e2d1bc;font:500 11px/1.4 system-ui;letter-spacing:.16em;text-transform:uppercase;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+    #prologo-gp{bottom:max(5vh,22px)}
+    #portada-gp{bottom:max(2.2vh,10px);z-index:2}
+    #saltar-carga{position:absolute;top:calc(50% + 92px);appearance:none;border:1px solid #8a6c5466;background:rgba(14,10,8,.76);color:#d7c6b2;font:500 11px/1.4 system-ui;letter-spacing:.18em;text-transform:uppercase;padding:9px 18px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+    #saltar-carga:hover{border-color:#d49154aa;color:#fff4db;background:rgba(36,22,16,.88)}
+    #intro-unmute{position:fixed;left:50%;bottom:max(4vh,20px);transform:translateX(-50%);z-index:25;padding:9px 16px;background:rgba(9,8,7,.86);border:1px solid #b4825277;color:#efe1ce;font:500 11px/1.4 system-ui;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+    #iniciar.gp-ready:not(:disabled){color:#fff4eb;text-shadow:0 0 12px #a5140cbb,0 0 26px #891812aa}
+    #portada-entrar.gp-ready:not(:disabled){color:#fff3ee}
+    #ab .log{padding:3vh max(6%,(100vw - 740px)/2)!important}
+    #ab .gp-panel{max-width:680px;margin:0 auto}
+    #ab .gp-panel h2{margin:.2em 0 .45em;font-size:clamp(22px,3.2vh,32px)}
+    #ab .gp-panel p{margin:.45em 0}
+    #ab .gp-status{display:inline-block;margin:0 0 10px;padding:5px 12px;border:1px solid #8c6a4a66;background:#120d09cc;color:#c9b8a3;font:500 11.5px/1.4 system-ui;letter-spacing:.1em;text-transform:uppercase}
+    #ab .gp-status.on{border-color:#74b37499;color:#d6f5d6;background:#0e1b10cc}
+    #ab .gp-menu{display:grid;gap:5px;margin:6px 0 12px}
+    #ab .gp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 13px;border:1px solid #7d5d4044;background:#100c0999;color:#e6d6c1;font:500 13.5px/1.3 system-ui;letter-spacing:.05em;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+    #ab .gp-row:hover,#ab .gp-row.gp-sel{background:#2a1b12e0;border-color:#d99a5bcc;color:#fff7e6;outline:1px solid #d99a5b66}
+    #ab .gp-ctrl{display:inline-flex;align-items:center;gap:8px}
+    #ab .gp-ctrl button{margin:0;padding:3px 10px;min-width:28px;font-size:13px;line-height:1.1}
+    #ab .gp-val{color:#ffcf96;font:600 12.5px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;min-width:54px;text-align:right}
+    #ab .gp-ctrl .gp-val{text-align:center}
+    #ab .gp-legend{font:12.5px/1.65 system-ui;color:#d2c1ac;margin:.6em 0}
     @media (max-height:520px){#ride{top:48%}#ride button{font-size:clamp(10px,3.1vh,13px);min-height:clamp(32px,10.6vh,44px)}#ride:not([hidden]){display:grid;grid-template-columns:repeat(2,1fr)}}
     @media (max-width:570px) and (orientation:portrait){#ride{top:auto;bottom:2vh;transform:none;width:96vw;box-sizing:border-box}#ride:not([hidden]){display:grid;grid-template-columns:repeat(2,1fr)}#ride button{min-height:40px}}
     kbd{display:inline-block;padding:3px 6px;border:1px solid #e2d3bbad;border-radius:3px;background:#0c09069a;margin-right:8px;font:14px system-ui}
     b{color:#fff4db;font-weight:600}
   </style>
-  <script type="module" crossorigin src="./assets/index-C1oltI-g.js"></script>
+  <script type="module" crossorigin src="./assets/index-Gp2vK9mX.js"></script>
   <link rel="license" href="./CREDITOS.txt">
 </head>
 <body>
@@ -70,6 +92,9 @@
     <video id="pelicula" playsinline preload="none" disablepictureinpicture hidden></video>
     <button id="iniciar" type="button" disabled>INICIAR</button>
     <div id="preparacion" role="status">Preparando el juego</div>
+    <button id="saltar-carga" type="button" hidden>ENTRAR SIN INTRO · B</button>
+    <div id="prologo-gp" hidden></div>
+    <button id="intro-unmute" type="button" hidden>Sonido pausado por navegador · Haz 1 clic o pulsa una tecla para activarlo · B / Start saltar</button>
   </section>
   <audio id="musica-portada" loop preload="auto" src="./menu/portada.mp3"></audio>
   <section id="portada" aria-label="Portada de Asylum" hidden>
@@ -78,6 +103,7 @@
     <video id="portada-titulo" muted playsinline preload="auto" aria-hidden="true"><source src="./menu/titulo-assylum-alpha.webm" type="video/webm"></video>
     <img id="portada-titulo-final" src="./menu/titulo-assylum-final.png" alt="" aria-hidden="true">
     <button id="portada-entrar" type="button" disabled aria-live="polite">CARGANDO</button>
+    <div id="portada-gp" hidden></div>
   </section>
   <script>
     // Keep shader compilation and network reads out of the film's playback window.
@@ -222,13 +248,41 @@
       cover.hidden = false
       cover.dataset.stage = 'inicio'
       const progress = document.getElementById('preparacion')
-      let prepared = 0, buffered = 0, filmUrl, label = 'Preparando el juego', failed = false
+      const skipLoad = document.getElementById('saltar-carga')
+      const unmuteBtn = document.getElementById('intro-unmute')
+      let prepared = 0, buffered = 0, filmUrl, label = 'Preparando el juego', failed = false, filmFailed = false, skipTimer = 0
+      function skipToPortada() {
+        if (cover.dataset.stage === 'portada') return
+        cover.dataset.stage = 'portada'
+        clearTimeout(skipTimer)
+        if (skipLoad) skipLoad.hidden = true
+        if (unmuteBtn) unmuteBtn.hidden = true
+        movie.pause()
+        movie.hidden = true
+        movie.removeAttribute('src')
+        movie.load()
+        if (filmUrl) { URL.revokeObjectURL(filmUrl); filmUrl = null }
+        cover.classList.remove('en-curso')
+        window.dispatchEvent(new Event('abismo:portada'))
+      }
+      if (skipLoad) skipLoad.onclick = () => { fs.enter(); skipToPortada() }
       function update() {
         if (failed) return
+        if (prepared === 1 && filmFailed) {
+          skipToPortada()
+          return
+        }
         const amount = Math.floor(prepared * 76 + buffered * 24)
         progress.style.setProperty('--carga', amount + '%')
         progress.textContent = (prepared === 1 ? 'Cargando película' : label) + ' · ' + amount + ' %'
+        if (prepared === 1 && buffered < 1 && !skipTimer && skipLoad) {
+          skipTimer = setTimeout(() => {
+            if (cover.dataset.stage === 'inicio' && buffered < 1) skipLoad.hidden = false
+          }, 2200)
+        }
         if (prepared === 1 && buffered === 1) {
+          clearTimeout(skipTimer)
+          if (skipLoad) skipLoad.hidden = true
           progress.hidden = true
           start.disabled = false
         }
@@ -305,30 +359,37 @@
         movie.src = filmUrl
       }
       movie.onloadeddata = () => { buffered = 1; update() }
-      prepareFilm().catch(retry)
+      prepareFilm().catch(() => { filmFailed = true; update() })
       function finish() {
         if (cover.dataset.stage !== 'intro') return
-        cover.dataset.stage = 'portada'
-        movie.pause()
-        movie.hidden = true
-        movie.removeAttribute('src')
-        movie.load()
-        if (filmUrl) URL.revokeObjectURL(filmUrl)
-        cover.classList.remove('en-curso')
-        window.dispatchEvent(new Event('abismo:portada'))
+        skipToPortada()
       }
+      function unmuteIntro() {
+        if (cover.dataset.stage !== 'intro') return
+        movie.muted = false
+        movie.play().catch(() => {})
+        if (unmuteBtn) unmuteBtn.hidden = true
+      }
+      if (unmuteBtn) unmuteBtn.onclick = unmuteIntro
+      window.addEventListener('pointerdown', (ev) => {
+        if (ev.isTrusted && cover.dataset.stage === 'intro' && movie.muted) unmuteIntro()
+      }, true)
       function begin() {
         if (cover.dataset.stage !== 'inicio' || start.disabled || failed) return
         cover.dataset.stage = 'intro'
+        clearTimeout(skipTimer)
+        if (skipLoad) skipLoad.hidden = true
         start.hidden = true
         movie.hidden = false
+        movie.muted = false
         cover.classList.add('en-curso')
         movie.play().catch((error) => {
           if (cover.dataset.stage !== 'intro') return
           if (error.name === 'NotAllowedError') {
-            cover.dataset.stage = 'inicio'
-            cover.classList.remove('en-curso')
-            start.hidden = false
+            movie.muted = true
+            movie.play().then(() => {
+              if (cover.dataset.stage === 'intro' && unmuteBtn) unmuteBtn.hidden = false
+            }).catch(finish)
           } else finish()
         })
         // Unlock the separate loop during the same user gesture on mobile.
@@ -352,6 +413,7 @@
       })
       window.addEventListener('keydown', (event) => {
         if (cover.hidden) return
+        if (cover.dataset.stage === 'intro' && movie.muted && event.isTrusted) unmuteIntro()
         event.stopImmediatePropagation()
         if (event.repeat) return
         if (event.code === 'Escape') finish()
@@ -373,6 +435,6 @@
   <button type="button" id="access" hidden><kbd>X</kbd>Abrir puerta</button>
   <nav id="ride" hidden></nav>
   <div id="gp-toast" role="status" aria-live="polite" hidden></div>
-  <div id="help" hidden><b>W A S D</b> caminar · <b>Mayús</b> acelerar · <b>Ratón</b> mirar · <b>X</b> abrir puerta o usar ascensor · <b>0 a 9</b> elegir planta · <b>C</b> agacharse o levantarse · <b>R</b> volver al inicio<br><b>F</b> pantalla completa · <b>Esc</b> soltar ratón · <b>M</b> silencio · <b>T</b> ajustes · <b>H</b> cerrar ayuda</div>
+  <div id="help" hidden><b>PC:</b> WASD caminar · Mayús correr · Ratón mirar · X usar · F linterna · C agacharse · 0–9 ascensor · P pausa · M silencio · Alt+Intro pantalla completa<br><b>Mando:</b> Stick izq. mover · L3 (alternar) / LT correr · Stick der. mirar · A usar · Y/RB linterna · B agacharse · ↑↓/LB-RB ascensor · Back ayuda · Start pausa y ajustes</div>
 </body>
 </html>
