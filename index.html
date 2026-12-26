@@ -52,13 +52,15 @@
     #ride kbd{width:2.1em;background:none;padding:.25em 0;letter-spacing:0;text-align:center;border-color:#ad8d7259;font-size:1em}
     #ride button:disabled{color:#ffa957;cursor:default}
     #ride button:disabled kbd{border-color:#ff8b38;background:#a13d153a;text-shadow:0 0 7px #ff5b00}
-    #ride button:enabled:hover{background:#ffdfb523}
+    #ride button:enabled:hover,#ride button.gp-focus:enabled{background:#ffdfb52b;color:#fff4db;outline:1px solid #d49154aa}
+    #gp-toast{position:fixed;left:50%;top:max(3vh,18px);transform:translateX(-50%);z-index:30;padding:8px 16px;background:rgba(9,8,7,.88);border:1px solid #a8775266;color:#e6d5c1;font:500 11px/1.4 system-ui;letter-spacing:.18em;text-transform:uppercase;pointer-events:none;opacity:0;transition:opacity .35s ease}
+    #gp-toast.show{opacity:1}
     @media (max-height:520px){#ride{top:48%}#ride button{font-size:clamp(10px,3.1vh,13px);min-height:clamp(32px,10.6vh,44px)}#ride:not([hidden]){display:grid;grid-template-columns:repeat(2,1fr)}}
     @media (max-width:570px) and (orientation:portrait){#ride{top:auto;bottom:2vh;transform:none;width:96vw;box-sizing:border-box}#ride:not([hidden]){display:grid;grid-template-columns:repeat(2,1fr)}#ride button{min-height:40px}}
     kbd{display:inline-block;padding:3px 6px;border:1px solid #e2d3bbad;border-radius:3px;background:#0c09069a;margin-right:8px;font:14px system-ui}
     b{color:#fff4db;font-weight:600}
   </style>
-  <script type="module" crossorigin src="./assets/index-CGanZlZO.js"></script>
+  <script type="module" crossorigin src="./assets/index-BIs5fSTj.js"></script>
   <link rel="license" href="./CREDITOS.txt">
 </head>
 <body>
@@ -210,6 +212,7 @@
       start.onclick = begin
       movie.onended = finish
       movie.onerror = () => cover.dataset.stage === 'inicio' ? retry() : finish()
+      window.addEventListener('abismo:skip-intro', finish)
       document.addEventListener('visibilitychange', () => {
         if (cover.dataset.stage !== 'intro') return
         if (document.hidden) movie.pause()
@@ -237,6 +240,7 @@
   </main>
   <button type="button" id="access" hidden><kbd>X</kbd>Abrir puerta</button>
   <nav id="ride" hidden></nav>
+  <div id="gp-toast" role="status" aria-live="polite" hidden></div>
   <div id="help" hidden><b>W A S D</b> caminar · <b>Mayús</b> acelerar · <b>Ratón</b> mirar · <b>X</b> abrir puerta o usar ascensor · <b>0 a 9</b> elegir planta · <b>C</b> agacharse o levantarse · <b>R</b> volver al inicio<br><b>F</b> pantalla completa · <b>Esc</b> soltar ratón · <b>M</b> silencio · <b>T</b> ajustes · <b>H</b> cerrar ayuda</div>
 </body>
 </html>
