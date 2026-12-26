@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#070605">
+  <title>Sanatorio · Proyecto Abismo</title>
+  <link rel="icon" href="data:,">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;overflow:hidden;background:#070605;color:#c5b5a2;font:13px system-ui}
+    canvas{display:block;width:100vw;height:100dvh;touch-action:none;outline:0;cursor:grab}
+    main{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,#170e0a 0%,#080605 42%,#030302 90%);text-align:center}
+    main svg{width:128px;height:40px;color:#ce694e;filter:drop-shadow(0 0 6px #cc3a1c88)}
+    main .pulse{stroke-dasharray:53 265;animation:pulse 2.4s linear infinite}
+    @keyframes pulse{from{stroke-dashoffset:53}to{stroke-dashoffset:-265}}
+    @media(prefers-reduced-motion:reduce){main .pulse{animation:none}}
+    #load{font-size:clamp(10px,1.3vmin,14px);padding:16px;text-transform:uppercase;letter-spacing:.24em;color:#c0af99}
+    main small{position:absolute;bottom:8%;color:#948477;font-size:12px;line-height:1.75;letter-spacing:.05em;padding:0 12px}
+    #help{position:fixed;left:50%;bottom:max(4vh,24px);transform:translateX(-50%);background:rgba(9,8,7,.87);padding:14px 21px;line-height:2;max-width:90%;width:max-content;text-align:center;border:1px solid #86766355}
+    #prologo{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-items:center}
+    #prologo[hidden],#prologo [hidden]{display:none}
+    #pelicula{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;pointer-events:none}
+    #iniciar{position:relative;appearance:none;border:0;background:none;color:#dfd7c9;font:normal clamp(18px,2.4vmin,30px)/1.4 "Times New Roman",serif;letter-spacing:.52em;padding:1.55em 1.26em 1.55em 1.78em;cursor:pointer;text-shadow:0 0 16px #a9877345;transition:color .45s,letter-spacing .55s,text-shadow .55s}
+    #iniciar:hover,#iniciar:focus-visible{outline:0;letter-spacing:.6em;color:#fff4eb;text-shadow:0 0 9px #891812,0 0 27px #a5140ccb}
+    #prologo.en-curso{cursor:none}
+    #iniciar:disabled{color:#7b726a;letter-spacing:.52em;cursor:progress;text-shadow:none}
+    #preparacion{position:absolute;top:calc(50% + 45px);width:min(72vw,260px);text-align:center;letter-spacing:.2em;color:#ac9c90;font:11px/1.6 system-ui;text-transform:uppercase}
+    #preparacion:before{display:block;content:"";height:1px;margin:0 auto 13px;background:linear-gradient(to right,#a73530 var(--carga,0%),#251c18 var(--carga,0%))}
+    #portada{position:fixed;inset:0;z-index:10;overflow:hidden;background:#000;color:#e4d8cb;opacity:0;transition:opacity .55s ease}
+    #portada[hidden]{display:none}
+    #portada.visible{opacity:1}
+    #portada.cerrando{opacity:0;pointer-events:none;transition-duration:.72s}
+    #portada-fondo,#portada-titulo{position:absolute;left:50%;top:50%;display:block;width:100%;height:100%;object-fit:cover;transform:translate(-50%,-50%);pointer-events:none}
+    #portada-fondo{filter:brightness(.64) contrast(1.05) saturate(.72);will-change:transform}
+    #portada-velo{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(125,12,17,.14) 0%,transparent 28%,rgba(0,0,0,.13) 49%,rgba(0,0,0,.78) 100%),linear-gradient(180deg,rgba(0,0,0,.18),transparent 25%,transparent 64%,rgba(0,0,0,.55))}
+    #portada-titulo{width:min(88vw,1900px);height:auto;aspect-ratio:16/9;object-fit:contain;opacity:1;mix-blend-mode:normal;will-change:opacity}
+    #portada.titulo-final #portada-titulo{opacity:0}
+    #portada-titulo-final{position:absolute;left:50%;top:50%;display:block;width:min(82.79vw,1787.5px);height:auto;aspect-ratio:16/9;object-fit:contain;transform:translate(-50%,-50%) scaleX(1.0322);opacity:0;pointer-events:none}
+    #portada.titulo-final #portada-titulo-final{opacity:1}
+    #portada-entrar{position:absolute;left:50%;bottom:max(7vh,34px);transform:translateX(-50%);padding:10px 18px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#cfc4bf;font-family:"Blade 2","Devil Breeze","K22 Tri-Line Gothic",sans-serif;font-size:clamp(22px,2vw,28px);font-weight:400;line-height:1;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;text-shadow:-1px 0 rgba(132,27,174,.42),1px 0 rgba(20,126,150,.3),0 2px 4px #000,0 0 8px rgba(142,13,22,.5);cursor:pointer;transition:color .22s,text-shadow .22s,transform .22s}
+    #portada-entrar:hover{transform:translateX(-50%) translateY(-2px);color:#fff0eb;text-shadow:-1px 0 rgba(172,23,224,.7),1px 0 rgba(20,202,220,.45),0 2px 4px #000,0 0 12px rgba(220,18,30,.85),0 0 24px rgba(150,0,10,.6)}
+    #portada.titulo-final #portada-entrar{animation:jugar-portal 1.9s ease-in-out infinite}
+    @keyframes jugar-portal{0%,100%{color:#cfc4bf;filter:brightness(.92);text-shadow:-1px 0 rgba(132,27,174,.5),1px 0 rgba(20,126,150,.35),0 2px 4px #000,0 0 8px rgba(190,13,40,.55)}50%{color:#fff3ee;filter:brightness(1.16);text-shadow:-2px 0 rgba(200,20,255,.82),2px 0 rgba(0,218,235,.58),0 2px 4px #000,0 0 10px #ff1d3d,0 0 25px rgba(225,0,128,.86),0 0 38px rgba(125,10,255,.55)}}
+    #portada-entrar:focus-visible{outline:none;text-decoration:underline;text-decoration-color:#9c1b22;text-underline-offset:.28em}
+    #portada-entrar:disabled{opacity:.76;cursor:progress;animation:none;font:12px system-ui;letter-spacing:.32em}
+    @media(max-width:600px){#portada-fondo{object-position:center}#portada-titulo{width:96vw}#portada-titulo-final{width:90.32vw}#portada-entrar{bottom:max(8vh,30px);font-size:clamp(20px,5vw,25px);letter-spacing:.13em}}
+    @media(prefers-reduced-motion:reduce){#portada,#portada.cerrando{transition:none}#portada.titulo-final #portada-entrar{animation:none;color:#fff3ee;text-shadow:-1px 0 rgba(200,20,255,.5),1px 0 rgba(0,218,235,.35),0 0 10px #ff1d3d,0 0 25px rgba(225,0,128,.65)}}
+    #access{position:fixed;left:50%;bottom:12vh;transform:translateX(-50%);border:none;background:radial-gradient(ellipse,#080605ab,transparent 71%);color:#ede2d1;letter-spacing:.18em;text-transform:uppercase;font:500 11px system-ui;cursor:pointer;padding:28px 44px;text-shadow:0 1px 3px #000;white-space:nowrap}
+    #ride{position:fixed;right:2vw;top:50%;transform:translateY(-50%);background:linear-gradient(to left,#0a0706ef,#0c0806a8);border-right:1px solid #ac774c77;padding:8px;z-index:2}
+    #ride button{display:flex;width:100%;align-items:center;color:#e3cfb6;background:none;cursor:pointer;border:none;gap:.45em;font:500 clamp(12px,1.56vh,18px) system-ui;text-align:left;letter-spacing:.045em;padding:.35em .62em}
+    #ride kbd{width:2.1em;background:none;padding:.25em 0;letter-spacing:0;text-align:center;border-color:#ad8d7259;font-size:1em}
+    #ride button:disabled{color:#ffa957;cursor:default}
+    #ride button:disabled kbd{border-color:#ff8b38;background:#a13d153a;text-shadow:0 0 7px #ff5b00}
+    #ride button:enabled:hover{background:#ffdfb523}
+    @media (max-height:520px){#ride{top:48%}#ride button{font-size:clamp(10px,3.1vh,13px);min-height:clamp(32px,10.6vh,44px)}#ride:not([hidden]){display:grid;grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:570px) and (orientation:portrait){#ride{top:auto;bottom:2vh;transform:none;width:96vw;box-sizing:border-box}#ride:not([hidden]){display:grid;grid-template-columns:repeat(2,1fr)}#ride button{min-height:40px}}
+    kbd{display:inline-block;padding:3px 6px;border:1px solid #e2d3bbad;border-radius:3px;background:#0c09069a;margin-right:8px;font:14px system-ui}
+    b{color:#fff4db;font-weight:600}
+  </style>
+  <script type="module" crossorigin src="./assets/index-CGanZlZO.js"></script>
+  <link rel="license" href="./CREDITOS.txt">
+</head>
+<body>
+  <canvas tabindex="0" aria-label="Sala inundada. Haz clic para mirar. WASD para caminar. H para consultar los controles."></canvas>
+  <section id="prologo" aria-label="Inicio" hidden>
+    <video id="pelicula" playsinline preload="none" disablepictureinpicture hidden></video>
+    <button id="iniciar" type="button" disabled>INICIAR</button>
+    <div id="preparacion" role="status">Preparando el juego</div>
+  </section>
+  <audio id="musica-portada" loop preload="auto" src="./menu/portada.mp3"></audio>
+  <section id="portada" aria-label="Portada de Asylum" hidden>
+    <video id="portada-fondo" muted loop playsinline preload="auto" aria-hidden="true"><source src="./menu/fondo-portada.mp4" type="video/mp4"><source src="./menu/fondo-portada.webm" type="video/webm"></video>
+    <div id="portada-velo" aria-hidden="true"></div>
+    <video id="portada-titulo" muted playsinline preload="auto" aria-hidden="true"><source src="./menu/titulo-assylum-alpha.webm" type="video/webm"></video>
+    <img id="portada-titulo-final" src="./menu/titulo-assylum-final.png" alt="" aria-hidden="true">
+    <button id="portada-entrar" type="button" disabled aria-live="polite">CARGANDO</button>
+  </section>
+  <script>
+    // Keep shader compilation and network reads out of the film's playback window.
+    (() => {
+      const query = new URLSearchParams(location.search)
+      const preview = query.has('encuadre') || query.get('puerta') === '1' || query.get('susto') === '1'
+      if (query.get('vista') || preview || query.get('modo') === 'historia') return
+      const cover = document.getElementById('prologo')
+      const start = document.getElementById('iniciar')
+      const movie = document.getElementById('pelicula')
+      const music = document.getElementById('musica-portada')
+      cover.hidden = false
+      cover.dataset.stage = 'inicio'
+      const progress = document.getElementById('preparacion')
+      let prepared = 0, buffered = 0, filmUrl, label = 'Preparando el juego', failed = false
+      function update() {
+        if (failed) return
+        const amount = Math.floor(prepared * 76 + buffered * 24)
+        progress.style.setProperty('--carga', amount + '%')
+        progress.textContent = (prepared === 1 ? 'Cargando película' : label) + ' · ' + amount + ' %'
+        if (prepared === 1 && buffered === 1) {
+          progress.hidden = true
+          start.disabled = false
+        }
+      }
+      function retry() {
+        failed = true
+        start.disabled = false
+        start.textContent = 'REINTENTAR'
+        progress.textContent = 'No se pudo completar la carga'
+        start.onclick = () => location.reload()
+      }
+      window.addEventListener('abismo:error', retry)
+      window.addEventListener('abismo:progreso', ({detail}) => {
+        prepared = Math.max(prepared, detail.value)
+        label = detail.label
+        update()
+      })
+      window.addEventListener('error', (e) => {
+        if (e.target?.tagName === 'SCRIPT' && !prepared) retry()
+      }, true)
+      const parts = ["./menu/intro.mp4"]
+      async function prepareFilm() {
+        movie.preload = 'auto'
+        if (location.protocol === 'file:') {
+          movie.src = parts[0]
+          return
+        }
+        const pieces = []
+        let next = 0, done = 0
+        async function fetchPiece(src, attempt, trackStream) {
+          const r = await fetch(src, { cache: attempt ? 'reload' : 'default' })
+          if (!r.ok) throw Error(r.status)
+          if (trackStream && r.body) {
+            const total = Number(r.headers.get('content-length')) || 0
+            const reader = r.body.getReader()
+            const chunks = []
+            let got = 0
+            for (;;) {
+              const { value, done: end } = await reader.read()
+              if (end) break
+              chunks.push(value)
+              got += value.byteLength
+              if (total > 0) {
+                buffered = Math.min(.98, got / total * .98)
+                update()
+              }
+            }
+            const blob = new Blob(chunks, { type: 'video/mp4' })
+            if (!blob.size) throw Error('Vídeo vacío')
+            return blob
+          }
+          const blob = await r.blob()
+          if (!blob.size) throw Error('Vídeo vacío')
+          return blob
+        }
+        async function part() {
+          while (next < parts.length) {
+            const i = next++
+            for (let attempt = 0; ; ++attempt) {
+              try {
+                pieces[i] = await fetchPiece(parts[i], attempt, parts.length === 1)
+                break
+              } catch (error) {
+                if (attempt === 2) throw error
+                await new Promise(resolve => setTimeout(resolve, 750 * (attempt + 1)))
+              }
+            }
+            buffered = ++done / parts.length * .98
+            update()
+          }
+        }
+        await Promise.all(parts.length === 1 ? [part()] : [part(), part(), part()])
+        filmUrl = URL.createObjectURL(new Blob(pieces, {type:'video/mp4'}))
+        movie.src = filmUrl
+      }
+      movie.onloadeddata = () => { buffered = 1; update() }
+      prepareFilm().catch(retry)
+      function finish() {
+        if (cover.dataset.stage !== 'intro') return
+        cover.dataset.stage = 'portada'
+        movie.pause()
+        movie.hidden = true
+        movie.removeAttribute('src')
+        movie.load()
+        if (filmUrl) URL.revokeObjectURL(filmUrl)
+        cover.classList.remove('en-curso')
+        window.dispatchEvent(new Event('abismo:portada'))
+      }
+      function begin() {
+        if (cover.dataset.stage !== 'inicio' || start.disabled || failed) return
+        cover.dataset.stage = 'intro'
+        start.hidden = true
+        movie.hidden = false
+        cover.classList.add('en-curso')
+        movie.play().catch((error) => {
+          if (cover.dataset.stage !== 'intro') return
+          if (error.name === 'NotAllowedError') {
+            cover.dataset.stage = 'inicio'
+            cover.classList.remove('en-curso')
+            start.hidden = false
+          } else finish()
+        })
+        // Unlock the separate loop during the same user gesture on mobile.
+        music.volume = 0
+        music.play().then(() => {
+          if (cover.dataset.stage === 'intro') {
+            music.pause()
+            music.currentTime = 0
+          }
+        }).catch(() => {})
+      }
+      start.onclick = begin
+      movie.onended = finish
+      movie.onerror = () => cover.dataset.stage === 'inicio' ? retry() : finish()
+      document.addEventListener('visibilitychange', () => {
+        if (cover.dataset.stage !== 'intro') return
+        if (document.hidden) movie.pause()
+        else movie.play().catch(finish)
+      })
+      window.addEventListener('keydown', (event) => {
+        if (cover.hidden) return
+        event.stopImmediatePropagation()
+        if (event.repeat) return
+        if (event.code === 'Escape') finish()
+        if (event.code === 'Enter' || event.code === 'Space') {
+          event.preventDefault()
+          start.click()
+        }
+      }, true)
+    })()
+  </script>
+  <main>
+    <svg aria-hidden="true" viewBox="0 0 180 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7">
+      <path id="beat" opacity=".34" d="M2 25h51l7-7 9 14 8-29 10 42 8-20h15l8-6 7 6h53"/>
+      <path class="pulse" d="M2 25h51l7-7 9 14 8-29 10 42 8-20h15l8-6 7 6h53"/>
+    </svg>
+    <div id="load" role="status">Cargando la sala</div>
+    <small>La primera carga puede tardar un minuto.<br>Al entrar, haz clic para activar el sonido y el ratón.</small>
+  </main>
+  <button type="button" id="access" hidden><kbd>X</kbd>Abrir puerta</button>
+  <nav id="ride" hidden></nav>
+  <div id="help" hidden><b>W A S D</b> caminar · <b>Mayús</b> acelerar · <b>Ratón</b> mirar · <b>X</b> abrir puerta o usar ascensor · <b>0 a 9</b> elegir planta · <b>C</b> agacharse o levantarse · <b>R</b> volver al inicio<br><b>F</b> pantalla completa · <b>Esc</b> soltar ratón · <b>M</b> silencio · <b>T</b> ajustes · <b>H</b> cerrar ayuda</div>
+</body>
+</html>

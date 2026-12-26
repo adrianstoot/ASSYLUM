@@ -1,0 +1,14 @@
+# ASSYLUM
+
+[Entrar al sanatorio](https://adrianstoot.github.io/ASSYLUM/)
+
+Terror en primera persona para PC con teclado, ratón, WebGL 2 y aceleración gráfica. El juego incluye destellos, sobresaltos y cambios bruscos de volumen.
+
+La primera visita descarga la película y prepara los escenarios. Cuando aparezca **INICIAR**, pulsa para ver la introducción. Esc permite saltarla. Pulsa **JUGAR** en la portada.
+
+- WASD para caminar y Mayús para correr.
+- Ratón para mirar, C para agacharte, F para la linterna.
+- X para abrir puertas y llamar al ascensor. 0–9 para elegir planta.
+- P para pausar, H para controles y M para silenciar.
+
+[Créditos](CREDITOS.txt)
